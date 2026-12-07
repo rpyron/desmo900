@@ -19,7 +19,7 @@ These are unfiltered alignments and the input for quality checks.
 
 ## Reproducing the data
 
-The merge used Python 3.11.18, NumPy 2.4.6, MAFFT 7.526 and NCBI BLAST+ 2.17.0. The project cache holds the two original batch directories and the original key under `source/`, and the merged FASTAs under `ahe-only/alignments/`. The source directory also holds the specimen and accession workbooks. Any directory containing the inputs can serve as the working cache. The Zenodo archive is pending.
+The merge used Python 3.11.18, NumPy 2.4.6, MAFFT 7.526 and NCBI BLAST+ 2.17.0. The project cache holds the two original batch directories and the original key under `source/`, and the merged FASTAs under `alignments/`. The source directory also holds the specimen and accession workbooks. Any directory containing the inputs can serve as the working cache. The Zenodo archive is pending.
 
 From the repository root, set the input cache and a fresh output directory, then run:
 
