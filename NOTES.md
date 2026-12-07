@@ -14,4 +14,4 @@
 
 **Other inputs.** Of 158 specimens shared with the 2020 MPE dataset, 157 have a public run in the manifest. No second public AHE run was found. The 2020 *Phaeognathus* outgroup I4359 (P-82) has sequence in 332 of 381 published partitions. We do not have reads for this specimen. Pull its sequences from the 2020 alignments later and match them to our loci by sequence. The baseline retains the original specimen labels and published IDs.
 
-**Next.** Implement the production pipeline from the proposed rules and verify a small complete run before scaling. The temporary pilot implementation and outputs were pruned.
+**Next.** Explore a flag-and-polish strategy for the existing alignments. Flag a small set of suspicious haplotype stretches for read review and preserve the original sequence unless the reads strongly support a specific edit.
