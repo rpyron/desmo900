@@ -49,3 +49,12 @@ mkdir -p "$OUT"
 ```
 
 The merge writes the alignments, the locus table and the specimen/allele IDs to the output directory.
+
+## GSM24116 mapped reads
+
+The [BAM](data/gsm24116/GSM24116.ahe.bam) and its [CSI index](data/gsm24116/GSM24116.ahe.bam.csi) preserve the reads available for rebuilding GSM24116 (*Desmognathus lutra*) at the AHE loci. Pegasus job 138861432 mapped the May and August 2025 Illumina reads to the *D. fuscus* reference `aDesFus1-2.1.fasta` and retained alignments overlapping padded AHE targets. The BAM contains both read groups and duplicate flags. Its coordinates refer to the genome. GSM24116 is outside the current merged locus FASTAs.
+
+```sh
+samtools quickcheck -v data/gsm24116/GSM24116.ahe.bam
+samtools idxstats data/gsm24116/GSM24116.ahe.bam
+```
