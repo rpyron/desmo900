@@ -2,6 +2,8 @@
 
 Locus alignments and protein-guided annotations for reconstructing gene trees in *Desmognathus*. The collection joins the two AHE sequencing batches from [Pyron et al. (2022)](https://doi.org/10.1002/ece3.8574) and adds whole-genome calls for GSM24116 (*D. lutra*) from [CadesCove](https://github.com/rpyron/CadesCove). The new gene trees and public alignment deposit are in preparation. The [original Dryad release](https://doi.org/10.5061/dryad.f4qrfj6x8) contains the published trees and alignments.
 
+The [focused quality check](QC.md#focused-check) reports the local realignment results and includes diagnostic gene trees comparing masking and read-backed repair at L85 and L220.
+
 ## Using a locus
 
 - Look up a locus such as **L1** in [the locus table](data/loci.tsv). Each row identifies its two source files, alignment width, number of called GSM24116 bases and sequence checksums. Locus IDs follow the original key, with gaps at L16 and L202.
