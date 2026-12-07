@@ -3,6 +3,7 @@ import argparse
 import csv
 import gzip
 import random
+from functools import partial
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -28,7 +29,43 @@ def clusters(sites, width, minimum):
     yield sites[lo:hi+1]
 
 
-def scan(path):
+def copy_flags(locus, keys, mat, called):
+    """Detect local copies from discordance between two alleles, independent of base rarity."""
+    discordant = called[::2] & called[1::2] & (mat[::2] != mat[1::2])
+    out = []
+    for pair, row in enumerate(discordant):
+        for sites in clusters(np.flatnonzero(row), 20, 6):
+            lo, hi = int(sites[0]), int(sites[-1])+1
+            if not 10 <= hi-lo <= 20 or lo < 20 or hi+20 > mat.shape[1]:
+                continue
+            a, b = 2*pair, 2*pair+1
+            if not called[a:b+1,lo:hi].all():
+                continue
+            sides = [slice(lo-20,lo), slice(hi,hi+20)]
+            comparable = [called[a,s] & called[b,s] for s in sides]
+            if min(v.sum() for v in comparable) < 15:
+                continue
+            diffs = sum(((mat[a,s]!=mat[b,s]) & v).sum() for s,v in zip(sides,comparable))
+            if diffs > 2:
+                continue
+            copies = []
+            for i in (a,b):
+                word = mat[i,lo:hi].tobytes()
+                flanks = [('left',mat[i,max(0,lo-50):lo]), ('right',mat[i,hi:hi+50])]
+                copies.append([side for side,flank in flanks if word in flank.tobytes().replace(b'-',b'')])
+            if bool(copies[0]) == bool(copies[1]):
+                continue
+            offset = 0 if copies[0] else 1
+            focal = a+offset
+            # An independent specimen with the same complete aligned tract matters for triage.
+            same = np.all(mat[:,lo:hi] == mat[focal,lo:hi],axis=1)
+            others = int((same[::2] | same[1::2]).sum())-1
+            out.append((locus,*keys[focal],lo+1,hi,len(sites),diffs,
+                        ','.join(copies[offset]),others))
+    return out
+
+
+def scan(path, with_copies=False):
     locus = path.name.split('.')[0]
     names, matrix = records(gzip.decompress(path.read_bytes()))
     # The projected, unphased GSM24116 sequence is outside the assembler-error screen.
@@ -64,7 +101,7 @@ def scan(path):
             mcalled = called[i^1,sites].sum()
             out.append((locus,sample,allele,lo+1,hi+1,len(sites),private[i,sites].sum(),
                         gap_major[sites].sum(),shared,mcalled,ls,rs,lo-first[i],last[i]-hi))
-    return out
+    return (out, copy_flags(locus,keys,mat,called)) if with_copies else out
 
 
 def examples(folder, inventory, output):
@@ -149,6 +186,7 @@ if __name__=='__main__':
     p.add_argument('--threads',type=int,default=3)
     p.add_argument('--examples',type=Path,help='Write a reproducible selection of alignment excerpts')
     p.add_argument('--focused',type=Path,help='Check for nearby copies of the focused tracts')
+    p.add_argument('--copies',type=Path,help='Also scan paired alleles for nearby sequence copies independently of base rarity')
     a=p.parse_args()
     files=sorted(a.alignments.glob('L*.fasta.gz'),key=lambda f:int(f.name[1:].split('.')[0]))
     if not files:
@@ -156,11 +194,21 @@ if __name__=='__main__':
     with a.output.open('w') as f, ThreadPoolExecutor(max_workers=a.threads) as pool:
         out=csv.writer(f,delimiter='\t',lineterminator='\n')
         out.writerow('locus specimen allele start end rare_calls private_calls gap_majority_calls mate_identical mate_callable left20_called right20_called from_first_called to_last_called'.split())
-        for n,rows in enumerate(pool.map(scan,files),1):
-            out.writerows(rows)
-            if n%25==0 or n==len(files):
-                f.flush()
-                print(n,'of',len(files),'loci scanned',flush=True)
+        from contextlib import ExitStack
+        with ExitStack() as stack:
+            if a.copies:
+                copies=csv.writer(stack.enter_context(a.copies.open('w')),delimiter='\t',lineterminator='\n')
+                copies.writerow('locus specimen allele start end pair_mismatches flank_mismatches repeat_side other_specimens_with_tract'.split())
+            for n,result in enumerate(pool.map(partial(scan,with_copies=bool(a.copies)),files),1):
+                if a.copies:
+                    rows, flags=result
+                    copies.writerows(flags)
+                else:
+                    rows=result
+                out.writerows(rows)
+                if n%25==0 or n==len(files):
+                    f.flush()
+                    print(n,'of',len(files),'loci scanned',flush=True)
     if a.examples:
         examples(a.alignments,a.output,a.examples)
     if a.focused:

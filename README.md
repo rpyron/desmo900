@@ -47,6 +47,8 @@ The merge writes the locus inventory and specimen/allele IDs alongside the align
 
 ## Short tracts in individual AHE alleles
 
+See the [current QC plan and proposed masking rules](QC.md) and the [combined read-review queue](data/qc/review-queue.tsv).
+
 [The full scan](data/qc/tracts.tsv.gz) records candidate intervals in the original merged coordinates. It covers the 904 AHE specimens, preserving both allele records and keeping the unphased GSM24116 projection outside the screen. The deposited alignments are unchanged.
 
 A call is rare here when its base occurs in at most two AHE specimens at that column, counting the two copies of one specimen together. At least 20 specimens must span the column between their first and last called bases. The screen finds four or more rare A/C/G/T calls within 20 alignment columns, then joins windows sharing a rare call and reports the first and last rare positions. Joined intervals can exceed 20 columns. A span can contain gaps or missing data. Counts near sparse coverage are particularly tentative.
@@ -65,7 +67,7 @@ In seven intervals, a simple indel alignment reduced at least four apparent core
 
 ### Checking a specimen against its reads
 
-[The run table](data/qc/runs.tsv) links the focused candidates to the NCBI run records by BioSample, using the original specimen accession table and the five BioProjects in the [source paper](https://doi.org/10.1002/ece3.8574). The 216 identified runs total 94,556 MB in NCBI's SRA size field. Each run can be scanned once for all of that specimen's candidate loci.
+[The run table](data/qc/runs.tsv) links the focused candidates to the NCBI run records by BioSample, using the original specimen accession table and the five BioProjects in the [source paper](https://doi.org/10.1002/ece3.8574). The 216 identified runs total approximately 99 GB of compressed SRA data. Each run can be scanned once for all of that specimen's candidate loci.
 
 For the read checks, minimap2 2.30 maps paired reads against the two available assembly alleles and the protein-annotation representative for each of the 233 loci, collapsing identical reference copies within a locus. To count support, identify high-quality molecules spanning two 12-base anchors in a single read. Try the flanks of both assembled alleles and the most frequent observed population flank at each anchor when present in at least five allele records. Count an intervening sequence with any length up to 30 bases longer than the longer assembled interval if every anchor and intervening base has Phred Q ≥ 20. Count each paired fragment once and report disagreements between overlapping mates separately. Independently search both strands of the original FASTQs with the same anchors. The table reports mapped and direct FASTQ support, along with the number of distinct read-strand and anchor-offset combinations. These are fragment counts without molecular deduplication. Divergent flanks, paralogy, allele dropout and missing phase can still limit interpretation.
 
