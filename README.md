@@ -17,27 +17,29 @@ Locus alignments for reconstructing gene trees in *Desmognathus*. The merge join
 
 These are unfiltered alignments and the input for quality checks.
 
-## Reproducing the data
+## Set up the checkpoint on another machine
 
-The merge used Python 3.11.18, NumPy 2.4.6, MAFFT 7.526 and NCBI BLAST+ 2.17.0. The project cache holds the two original batch directories and the original key under `source/`, and the merged FASTAs under `alignments/`. The source directory also holds the specimen and accession workbooks. Any directory containing the inputs can serve as the working cache. The Zenodo archive is pending.
+Clone this repository and make the Dropbox project cache available locally. The cache contains the two original batch directories, locus key and specimen workbooks under `source/`, and the 233 merged FASTAs under `alignments/`. Set `CACHE` to the machine's local path to that directory.
 
-On a new machine, install MAFFT and BLAST+ and Python 3.11 or later (e.g. `brew install mafft blast python@3.11`) and create a Python environment with NumPy:
+```sh
+git clone https://github.com/rpyron/desmo900.git
+cd desmo900
+CACHE="$HOME/Dropbox/Projects/desmo900"
+python3.11 scripts/verify_checkpoint.py "$CACHE"
+```
+
+The verifier uses only the Python 3.11 standard library. It checks the source inputs named in the locus table, the decompressed merged FASTAs and the correspondence between retained specimen IDs and the read manifest.
+
+## Reproducing the merged baseline
+
+The merge used Python 3.11.18, NumPy 2.4.6, MAFFT 7.526 and NCBI BLAST+ 2.17.0. On a new machine, install Python 3.11, MAFFT and BLAST+ (for example, `brew install python@3.11 mafft blast` on macOS) and create the environment:
 
 ```sh
 python3.11 -m venv .venv
 .venv/bin/pip install numpy==2.4.6
 ```
 
-To confirm that a Dropbox copy of the alignments matches this repository:
-
-```sh
-CACHE="$HOME/Dropbox/Projects/desmo900"
-tail -n +2 data/loci.tsv | while IFS=$'\t' read -r locus _ _ _ _ _ _ _ _ sha; do
-  [ "$(gzip -dc "$CACHE/alignments/$locus.fasta.gz" | shasum -a 256 | cut -d' ' -f1)" = "$sha" ] || echo "mismatch $locus"
-done
-```
-
-To rebuild, set the input cache and a fresh output directory from the repository root, then run:
+From the repository root, rebuild into a fresh output directory:
 
 ```sh
 CACHE="$HOME/Dropbox/Projects/desmo900"
@@ -50,9 +52,23 @@ mkdir -p "$OUT"
 
 The merge writes the alignments, the locus table and the specimen/allele IDs to the output directory.
 
+## Read sources and rebuild pilots
+
+The [verified read manifest](data/read-sources.tsv) has one row per retained specimen. It records 895 public SRA run assignments and I8457's original-record carry-forward. The main 893 runs were matched by workbook BioSample within the five AHE BioProjects listed in the 2022 paper. The two museum specimens share a BioSample, and their vouchers identify separate runs in PRJNA743148. The public SRA endpoints returned the recorded `sra_bytes` on 2026-12-07. The 20 calibration runs were downloaded and decoded. Treat `declared_layout` as archive metadata and preserve both mates and singleton reads when decoding with `fasterq-dump --split-3`.
+
+The recorded pilot tools were SRA Toolkit 3.4.1, minimap2 2.31-r1302, samtools 1.25 and WhatsHap 2.8 under Python 3.11.18. The pilots mapped reads to the two specimen-specific locus reference panels, counted deduplicated fragments with mapping and base quality of at least 20, and phased SNPs and simple non-overlapping indels with WhatsHap.
+
+- The [calibration cohort](data/pilot/cohort.tsv) had three controls, 12 calibration specimens and five held-out specimens. All 4,660 specimen–locus pairs yielded calls, covering 97.51% of the chosen mapping-reference positions. The [threshold comparison](data/pilot/calling-thresholds.tsv) uses `baseline` for minimum depth 6, minor count 3 and minor fraction 20%. Each alternative changes one of those thresholds. `both` and `conflict` count joint calls and disagreements across the two mappings. Read-half checks cover L1, L11, L27 and L151.
+- [Original genotype agreement](data/pilot/original-agreement.tsv) was 99.92% at comparable A/C/G/T positions, ignoring allele order. Of 7,852 disagreements, 6,229 reproduced on the alternate reference and 828 reverted to the original. The comparison excludes ambiguous bases, alignment gaps, indels and phase.
+- The [phase support summary](data/pilot/phase-support.tsv) counts cuts between adjacent markers within each WhatsHap phase set. The proposed audit requires three supporting fragments and 80% agreement among informative fragments. The WhatsHap, Lemmon phaser and local assembly pilots left the main blocks at I21966 L11 and I30899 L151 disconnected. The [three exploratory tree comparisons](data/pilot/tree-sensitivity.tsv) kept the same nearest background allele sets under both tested joins.
+
+This checkpoint reproduces the merged baseline and records the pilot results. Production rebuild code and the export rule for unresolved phase and missing genotypes are still pending.
+
 ## GSM24116 mapped reads
 
 The [BAM](data/gsm24116/GSM24116.ahe.bam) and its [CSI index](data/gsm24116/GSM24116.ahe.bam.csi) preserve the reads available for rebuilding GSM24116 (*Desmognathus lutra*) at the AHE loci. Pegasus job 138861432 mapped the May and August 2025 Illumina reads to the *D. fuscus* reference `aDesFus1-2.1.fasta` and retained alignments overlapping padded AHE targets. The BAM contains both read groups and duplicate flags. Its coordinates refer to the genome. GSM24116 is outside the current merged locus FASTAs.
+
+In the [direct locus-remapping pilot](data/pilot/gsm24116-coverage.tsv), reads retained in the BAM yielded genotype calls over at least half of the consensus reference in 223 of 233 loci, including 219 at 80% or more. Overall, 490,494 of 523,476 reference positions were callable. The pilot assessed genotype callability before phasing or alignment export.
 
 ```sh
 samtools quickcheck -v data/gsm24116/GSM24116.ahe.bam
