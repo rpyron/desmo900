@@ -21,14 +21,30 @@ These are unfiltered alignments and the input for quality checks.
 
 The merge used Python 3.11.18, NumPy 2.4.6, MAFFT 7.526 and NCBI BLAST+ 2.17.0. The project cache holds the two original batch directories and the original key under `source/`, and the merged FASTAs under `alignments/`. The source directory also holds the specimen and accession workbooks. Any directory containing the inputs can serve as the working cache. The Zenodo archive is pending.
 
-From the repository root, set the input cache and a fresh output directory, then run:
+On a new machine, install MAFFT and BLAST+ and Python 3.11 or later (e.g. `brew install mafft blast python@3.11`) and create a Python environment with NumPy:
+
+```sh
+python3.11 -m venv .venv
+.venv/bin/pip install numpy==2.4.6
+```
+
+To confirm that a Dropbox copy of the alignments matches this repository:
+
+```sh
+CACHE="$HOME/Dropbox/Projects/desmo900"
+tail -n +2 data/loci.tsv | while IFS=$'\t' read -r locus _ _ _ _ _ _ _ _ sha; do
+  [ "$(gzip -dc "$CACHE/alignments/$locus.fasta.gz" | shasum -a 256 | cut -d' ' -f1)" = "$sha" ] || echo "mismatch $locus"
+done
+```
+
+To rebuild, set the input cache and a fresh output directory from the repository root, then run:
 
 ```sh
 CACHE="$HOME/Dropbox/Projects/desmo900"
 OUT="$PWD/cache/rebuild"
 mkdir -p "$OUT"
-python3 scripts/match.py "$CACHE/source" "$OUT/matches.tsv"
-python3 scripts/merge.py "$CACHE/source" "$OUT/matches.tsv" "$OUT" \
+.venv/bin/python scripts/match.py "$CACHE/source" "$OUT/matches.tsv"
+.venv/bin/python scripts/merge.py "$CACHE/source" "$OUT/matches.tsv" "$OUT" \
   --exclude data/excluded.tsv
 ```
 
