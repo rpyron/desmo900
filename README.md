@@ -4,15 +4,16 @@ Locus alignments for reconstructing gene trees in *Desmognathus*. The merge join
 
 ## Using a locus
 
-- Look up a locus such as **L1** in the [locus table](data/loci.tsv). Each row identifies its two source files, alignment width, join method and sequence checksums. Locus IDs follow the original key, with gaps at L16 and L202.
+- Look up a locus such as **L1** in the [locus table](data/loci.tsv). Each row identifies its two source files, allele records, alignment width, join method and sequence checksums. Locus IDs follow the original key, with gaps at L16 and L202.
 - Each compressed FASTA has one row per source allele. For example, `I8455_seq1` and `I8455_seq2` are the two allele records for specimen I8455. [The ID table](data/sequence-ids.tsv) gives the original header. Allele numbers are local to a specimen and locus. Species names and terminal-group assignments can be associated with these IDs independently.
 
 ## How the loci were merged
 
 1. Use the [supplied key](data/desmo900_loci.csv) to identify groups shared by T582 and T613. Compare the batch consensus sequences with BLASTN, taking the highest-scoring cross-batch pair in each keyed group. L1 pairs T582 L23 with T613 L25. L2 pairs T582 L87 with T613 L102. Both retain the longer overlapping sequence. Groups 16 and 202 have entries only from T613. [The match table](data/matches.tsv) includes the alternate hits and seven additional pairs outside the key with at least 90% identity and 70% coverage of each sequence in one alignment. The primary set contains the 233 keyed groups. Identity in the best local match is at least 98.02% for every selected pair.
-2. Join the two original alignments with MAFFT `mafft-profile`, retaining each batch's internal alignment. Check each resulting allele against its ungapped source sequence. The merge retains all 904 original batch specimens (1,808 allele records per locus), including empty allele records and specimens omitted from the publication's primary analyses.
+2. Join the two original alignments with MAFFT `mafft-profile`, retaining each batch's internal alignment. Check each resulting allele against its ungapped source sequence. The merge retains every original allele record, including empty ones.
 3. L151 is the exception. T582 L109 and T613 L129 share only a short exact overlap, so the last 127 columns of the first are joined directly to the first 127 of the second. The majority-base consensuses match exactly and the overlap occurs once in each profile. All source columns and both within-batch alignments are kept.
-4. Write the 233 alignments as gzip FASTAs, 560,050 columns in total. The SHA-256 column in the locus table covers each **decompressed** FASTA.
+4. Drop the 8 specimens listed in the [exclusion table](data/excluded.tsv): two marked REMOVE and six marked FAILED in the specimen workbook (`source/desmo900.xlsx`). This leaves 896 specimens (1,792 allele records per locus), including specimens omitted from the publication's primary analyses. Columns left with only gaps would be dropped; none were.
+5. Write the 233 alignments as gzip FASTAs, 560,050 columns in total. The SHA-256 column in the locus table covers each **decompressed** FASTA.
 
 These are unfiltered alignments and the input for quality checks.
 
@@ -27,7 +28,8 @@ CACHE="$HOME/Dropbox/Projects/desmo900"
 OUT="$PWD/cache/rebuild"
 mkdir -p "$OUT"
 python3 scripts/match.py "$CACHE/source" "$OUT/matches.tsv"
-python3 scripts/merge.py "$CACHE/source" "$OUT/matches.tsv" "$OUT"
+python3 scripts/merge.py "$CACHE/source" "$OUT/matches.tsv" "$OUT" \
+  --exclude data/excluded.tsv
 ```
 
 The merge writes the alignments, the locus table and the specimen/allele IDs to the output directory.

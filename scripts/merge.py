@@ -1,4 +1,4 @@
-"""Merge the two original AHE alignment batches."""
+"""Merge the two original AHE alignment batches and drop excluded specimens."""
 import argparse
 import csv
 import gzip
@@ -74,12 +74,21 @@ def write_merge(locus, pair, raw, sources, original, matrix, method):
         start = end
     if start != len(names):
         raise ValueError(f'{locus} changed the number of records')
+    # Drop excluded specimens after the merge, then any columns left with only gaps.
+    keep = np.array([name.split('_')[0] not in excluded for name in names])
+    if len(names) - keep.sum() != 2 * len(excluded):
+        raise ValueError(f'{locus} does not have two allele records for every excluded specimen')
+    names = [name for name, k in zip(names, keep) if k]
+    original = [header for header, k in zip(original, keep) if k]
+    matrix = matrix[keep]
+    filled = (matrix != b'-').any(axis=0)
+    matrix = matrix[:, filled]
     fasta = b''.join(b'>' + name.encode() + b'\n' + row.tobytes() + b'\n'
                      for name, row in zip(names, matrix))
     dest = args.output / 'alignments' / (locus + '.fasta.gz')
     dest.write_bytes(gzip.compress(fasta, compresslevel=6, mtime=0))
     metadata = (locus, pair['T582'], pair['T613'], *(digest(data) for data in raw),
-                len(names), matrix.shape[1], method, digest(fasta))
+                len(names), matrix.shape[1], int((~filled).sum()), method, digest(fasta))
     return metadata, dict(zip(names, original))
 
 
@@ -87,10 +96,14 @@ p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('source',type=Path)
 p.add_argument('matches',type=Path)
 p.add_argument('output',type=Path)
+p.add_argument('--exclude',type=Path,help='TSV with a specimen column of specimens to drop')
 p.add_argument('--threads',type=int,default=4)
 p.add_argument('--loci',nargs='+',help='Optional locus IDs for a subset run in a separate output directory')
 args=p.parse_args()
 args.source=args.source.resolve()
+excluded=set()
+if args.exclude:
+    excluded={r['specimen'] for r in csv.DictReader(args.exclude.open(),delimiter='\t')}
 (args.output/'alignments').mkdir(parents=True)
 groups=defaultdict(list)
 for r in csv.DictReader(args.matches.open(),delimiter='\t'):
@@ -107,7 +120,7 @@ for locus,candidates in groups.items():
 headers={}
 with (args.output/'loci.tsv').open('w') as f, ThreadPoolExecutor(max_workers=args.threads) as pool:
     out=csv.writer(f,delimiter='\t',lineterminator='\n')
-    out.writerow('locus T582 T613 sha256_T582 sha256_T613 batch_allele_records alignment_columns join_method fasta_sha256'.split())
+    out.writerow('locus T582 T613 sha256_T582 sha256_T613 allele_records alignment_columns dropped_gap_columns join_method fasta_sha256'.split())
     for i,(row,labels) in enumerate(pool.map(merge,jobs),1):
         for key,value in labels.items():
             if key in headers and headers[key]!=value:

@@ -1,0 +1,9 @@
+specimen	batch	note	reason
+I22067	T582	FAILED	Sequencing failed (no data in the merge)
+I22069	T582	FAILED	Sequencing failed (no data in the merge)
+I27058	T582	FAILED	Sequencing failed (data at 4 allele records)
+I30941	T582	REMOVE	Marked for removal in the specimen workbook
+I31003	T582	REMOVE	Marked for removal in the specimen workbook
+I31537	T613	FAILED	Sequencing failed (data at 2 allele records)
+I32563	T613	FAILED	Sequencing failed (data at 6 allele records)
+I32564	T613	FAILED	Sequencing failed (data at 8 allele records)

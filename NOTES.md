@@ -1,12 +1,17 @@
 # Project handoff
 
-**State.** The repository contains only the merge: 233 loci from T582 and T613, with 1,808 allele records per locus from 904 specimens. The FASTAs are in `~/Dropbox/Projects/desmo900/ahe-only/alignments/` and all 233 match the checksums in `data/loci.tsv` (checked 2026-12-07). No alignments have been filtered or edited.
+**State.** The repository contains only the merge: 233 loci from T582 and T613, with 896 specimens (1,792 allele records per locus). The FASTAs are in `~/Dropbox/Projects/desmo900/ahe-only/alignments/` and all 233 match the checksums in `data/loci.tsv` (checked 2026-12-07). No alignments have been filtered or edited beyond dropping excluded specimens.
 
 **Decisions.**
-- AHE only. GSM24116 (CadesCove) is no longer projected into the merge. It can be added later from read-backed evidence. Its source archive is in the cache under `legacy-inputs/`.
+- AHE only. GSM24116 (CadesCove) is no longer projected into the merge. It can be added later from read-backed evidence.
 - L151 is joined directly at its unique exact 127-base overlap. A from-scratch realignment missed the overlap and inflated the alignment.
-- Protein annotation was removed because its coordinates belonged to the earlier merge. That merge, its tables and `annotate.py` remain in git history (commit 832c63b), and its FASTAs remain in the cache under `alignments/`. Rebuild annotation on the current merge when codon partitions are needed.
+- Eight specimens are excluded (`data/excluded.tsv`): two marked REMOVE and six marked FAILED in `source/desmo900.xlsx`. They are dropped after the merge, so the other rows are unchanged. Running `merge.py` without `--exclude` reproduces the 904-specimen merge exactly (checked).
+- The two USNM *auriculatus* marked ISOLATE (I32036, I32037) are kept despite sparse data (118 and 196 allele records with data).
+- Protein annotation was removed because its coordinates belonged to the earlier merge. It remains in git history (commit 832c63b). Rebuild it on the current merge when codon partitions are needed.
 
-**Open questions.** An exploratory scan (no script retained) flagged loci to review before any filtering: divergent T582 rows at L151; possible copy mixture at L130 and L108; unusually divergent alleles at L18 (I31073), L48 (I30965) and L31 (I31037).
+**Open questions.**
+- The workbook notes apparent label swaps (I31025↔I31074, I31027↔I31075, I31050↔I31082) and identity notes for I30994 ("FSU: quadramaculatus_C") and I31544 ("FSU: DAB14889"). These affect species and terminal-group assignment, not the alignments.
+- The Dropbox cache still holds the previous merge (`alignments/`), the CadesCove archive (`legacy-inputs/`) and the axolotl reference (`reference/`). None is needed for the current merge.
+- An earlier exploratory scan flagged loci to review: divergent T582 rows at L151; possible copy mixture at L130 and L108; unusually divergent alleles at L18 (I31073), L48 (I30965) and L31 (I31037).
 
-**Next.** Agree on the first quality check and its decision rule before running anything.
+**Next.** Choose the first quality check: TAPER at low sensitivity plus local gap shifting, or a custom closest-match scan; mask remaining noise to N; read repair only for chosen cases; TreeShrink after the first trees. Pilot on about 10 loci before running all 233.
