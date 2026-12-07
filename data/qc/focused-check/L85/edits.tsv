@@ -1,3 +1,0 @@
-tip	start	end	action	original	masked	repaired
-I30899_seq1	281	295	mask_phase_unresolved	CGTCTCGCGGCAGAG	NNNNNNNNNNNNNNN	NNNNNNNNNNNNNNN
-I30899_seq2	281	295	mask_phase_unresolved	GGTGCGGAGTCCATA	NNNNNNNNNNNNNNN	NNNNNNNNNNNNNNN

@@ -1,7 +1,15 @@
-The public rpyron/desmo900 remote exists. The Dropbox project cache holds the original inputs, axolotl reference and 233 merged alignments; 904 AHE specimens retain both allele records and GSM24116 has calls at 223 loci. The full gene-tree set, public archiving and the first push remain pending.
+# Project handoff
 
-Protein annotation assigns 106,253 codons across 223 loci; ten models and some splice boundaries need review before final partitions. Use stable specimen IDs independently of network terminal-group assignments.
+## Current state
 
-All 469 flagged stretches were locally realigned. Ignoring gaps shared by the two copies, 396 remain on the focused list, including all 64 at the L30 hotspot. Keep unconfirmed variants. Mask a read-contradicted stretch when its correct copy is uncertain. Only one repair in the two-locus comparison could be linked confidently to an allele (I30899, L220). It restored 18 bases with no gain in local placement support over masking. The diagnostic trees and edit tables are in data/qc/focused-check. All 233 cached originals match the locus manifest. A disposable four-worker timing run wrote and verified a full working set with the five reviewed allele edits at L85 and L220 in 3.9 seconds using the existing local alignments. This measures FASTA preparation only.
+The Dropbox cache contains the source batches, specimen and accession workbooks, CadesCove input, axolotl reference, and 233 original merged loci. All merged FASTAs and their 466 selected source files match the checksums in `data/loci.tsv`. Each locus has two allele records for each of 904 AHE specimens. GSM24116 (*D. lutra*) adds one sequence at 223 loci. The protein map assigns 106,253 complete codons across 223 loci. Ten loci lack accepted codons, and 11 of 18 predicted introns have flagged boundaries.
 
-Defer broad read repair. Open decisions are how to treat unresolved flags in production and which annotation boundaries to accept. When finalized, generate alignment-specific partition coordinates and infer the full gene trees. Use individual read checks where a disputed placement warrants them.
+## Quality assessment
+
+Local realignment left 396 of 469 flagged stretches in 287 specimens at 144 loci. Flags describe candidates for review. Two alignment checks agreed on gap fixes at L23, L103, and L115. Raw reads were checked only for I30899 (SRR16784122) and I31923 (SRR16762507). Pilot trees tested one 18-base replacement in I30899 at L220 and four short masks at L85/L220. The replacement recovered sequence without improving local placement support over masking. All five edits were confined to pilot alignments.
+
+Commit `0746197` preserves the pilot methods, the per-allele flag table, and the exact edits under `data/qc/focused-check/`. Its edit coordinates refer to locally realigned pilot FASTAs.
+
+## Next decision
+
+The proposed primary analysis would apply supported gap fixes and the five reviewed edits, retain unconfirmed bases, and use masking to test disputed placements. Production cleaning, partition files, gene trees, and a public alignment archive are pending. Keep published clade labels available for later network groupings, particularly for admixed specimens. Terminal assignments remain open.
