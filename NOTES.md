@@ -12,6 +12,6 @@
 
 **Pilot evidence.** The 20-specimen calibration covered 97.51% of mapping-reference positions. The 23-specimen test export exercised IUPAC, N and phase handling, including the two museum diagnostics and I8457. Internal stretches of at least 20 new Ns occurred at 199 of 4,660 calibration specimen–locus pairs. Some reflect low coverage (I8495 L26 had 2–5 concordant fragments per base across 337 positions) and others zero passing coverage (I30899 L4, 412 positions).
 
-**Other inputs.** Of 158 specimens shared with the 2020 MPE dataset, 157 have a public run in the manifest. No second public AHE run was found. The 2020 *Phaeognathus* outgroup I4359 (P-82) has sequence in 332 of 381 published partitions. Any inclusion requires a sequence-based crosswalk to our loci. The baseline retains the original specimen labels and published IDs.
+**Other inputs.** Of 158 specimens shared with the 2020 MPE dataset, 157 have a public run in the manifest. No second public AHE run was found. The 2020 *Phaeognathus* outgroup I4359 (P-82) has sequence in 332 of 381 published partitions. We do not have reads for this specimen. Pull its sequences from the 2020 alignments later and match them to our loci by sequence. The baseline retains the original specimen labels and published IDs.
 
 **Next.** Implement the production pipeline from the proposed rules and verify a small complete run before scaling. The temporary pilot implementation and outputs were pruned.
