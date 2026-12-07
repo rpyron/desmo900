@@ -1,7 +1,0 @@
-cohort	tested_cuts	minimum_fragments	passing_cuts	alternate_same	alternate_unresolved	alternate_different
-control-calibration	21730	1	17907	17322	556	29
-control-calibration	21730	2	17555	16987	540	28
-control-calibration	21730	3	17313	16747	538	28
-validation	7984	1	6878	6663	200	15
-validation	7984	2	6782	6570	197	15
-validation	7984	3	6720	6509	197	14

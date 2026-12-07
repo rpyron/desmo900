@@ -52,23 +52,15 @@ mkdir -p "$OUT"
 
 The merge writes the alignments, the locus table and the specimen/allele IDs to the output directory.
 
-## Read sources and rebuild pilots
+## Read sources
 
-The [verified read manifest](data/read-sources.tsv) has one row per retained specimen. It records 895 public SRA run assignments and I8457's original-record carry-forward. The main 893 runs were matched by workbook BioSample within the five AHE BioProjects listed in the 2022 paper. The two museum specimens share a BioSample, and their vouchers identify separate runs in PRJNA743148. The public SRA endpoints returned the recorded `sra_bytes` on 2026-12-07. The 20 calibration runs were downloaded and decoded. Treat `declared_layout` as archive metadata and preserve both mates and singleton reads when decoding with `fasterq-dump --split-3`.
+The [verified read manifest](data/read-sources.tsv) has one row per specimen in the merged baseline. It records 895 public SRA run assignments and I8457's original-record carry-forward. The main 893 runs were matched by workbook BioSample within the five AHE BioProjects listed in the 2022 paper. The two museum specimens share a BioSample, and their vouchers identify separate runs in PRJNA743148. The public SRA endpoints returned the recorded `sra_bytes` on 2026-12-07.
 
-The recorded pilot tools were SRA Toolkit 3.4.1, minimap2 2.31-r1302, samtools 1.25 and WhatsHap 2.8 under Python 3.11.18. The pilots mapped reads to the two specimen-specific locus reference panels, counted deduplicated fragments with mapping and base quality of at least 20, and phased SNPs and simple non-overlapping indels with WhatsHap.
-
-- The [calibration cohort](data/pilot/cohort.tsv) had three controls, 12 calibration specimens and five held-out specimens. All 4,660 specimen–locus pairs yielded calls, covering 97.51% of the chosen mapping-reference positions. The [threshold comparison](data/pilot/calling-thresholds.tsv) uses `baseline` for minimum depth 6, minor count 3 and minor fraction 20%. Each alternative changes one of those thresholds. `both` and `conflict` count joint calls and disagreements across the two mappings. Read-half checks cover L1, L11, L27 and L151.
-- [Original genotype agreement](data/pilot/original-agreement.tsv) was 99.92% at comparable A/C/G/T positions, ignoring allele order. Of 7,852 disagreements, 6,229 reproduced on the alternate reference and 828 reverted to the original. The comparison excludes ambiguous bases, alignment gaps, indels and phase.
-- The [phase support summary](data/pilot/phase-support.tsv) counts cuts between adjacent markers within each WhatsHap phase set. The proposed audit requires three supporting fragments and 80% agreement among informative fragments. The WhatsHap, Lemmon phaser and local assembly pilots left the main blocks at I21966 L11 and I30899 L151 disconnected. The [three exploratory tree comparisons](data/pilot/tree-sensitivity.tsv) kept the same nearest background allele sets under both tested joins.
-
-This checkpoint reproduces the merged baseline and records the pilot results. Production rebuild code and the export rule for unresolved phase and missing genotypes are still pending.
+The manifest covers the baseline. See [NOTES.md](NOTES.md) for the proposed read-based rebuild and its specimen set.
 
 ## GSM24116 mapped reads
 
 The [BAM](data/gsm24116/GSM24116.ahe.bam) and its [CSI index](data/gsm24116/GSM24116.ahe.bam.csi) preserve the reads available for rebuilding GSM24116 (*Desmognathus lutra*) at the AHE loci. Pegasus job 138861432 mapped the May and August 2025 Illumina reads to the *D. fuscus* reference `aDesFus1-2.1.fasta` and retained alignments overlapping padded AHE targets. The BAM contains both read groups and duplicate flags. Its coordinates refer to the genome. GSM24116 is outside the current merged locus FASTAs.
-
-In the [direct locus-remapping pilot](data/pilot/gsm24116-coverage.tsv), reads retained in the BAM yielded genotype calls over at least half of the consensus reference in 223 of 233 loci, including 219 at 80% or more. Overall, 490,494 of 523,476 reference positions were callable. The pilot assessed genotype callability before phasing or alignment export.
 
 ```sh
 samtools quickcheck -v data/gsm24116/GSM24116.ahe.bam
