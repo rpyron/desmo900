@@ -8,7 +8,7 @@ Locus alignments and protein-guided annotations for reconstructing gene trees in
 - Each compressed FASTA has one row per source allele. For example, `I8455_seq1` and `I8455_seq2` are the two allele records for specimen I8455. [The ID table](data/sequence-ids.tsv) gives the original header. Allele numbers are local to a specimen and locus. GSM24116 appears once, with IUPAC codes at heterozygous calls, wherever it has data. Species names and terminal-group assignments can be associated with these IDs independently.
 - Find the best matching axolotl protein and mapping status in [proteins.tsv](data/annotation/proteins.tsv). [features.tsv](data/annotation/features.tsv) gives candidate coding-exon and intron intervals on the representative allele and in the alignment. Coordinates are **1-based and inclusive**. The [codon table](data/annotation/codons.tsv.gz) lists the three alignment columns of each supported codon in translation order, including on the reverse strand.
 
-The [cleaning manifest](data/cleaning-manifest.tsv) lists flagged stretches, the evidence for each proposed action, and the two partner copies implicated by reads. Flag and edit coordinates are 1-based and inclusive on the original merged FASTAs. Rows marked `review_mask` await a decision.
+Use `alignments-cleaned-v1/` in the project cache for the cleaned FASTAs. The [cleaning manifest](data/cleaning-manifest.tsv) gives the action taken for each of the 469 flagged stretches and three additional partner copies implicated by reads. All its coordinates are 1-based and inclusive on the original merged FASTAs.
 
 ## How the loci were merged
 
@@ -16,6 +16,12 @@ The [cleaning manifest](data/cleaning-manifest.tsv) lists flagged stretches, the
 2. Join the two original alignments with MAFFT `mafft-profile`, retaining each batch's internal alignment. Check each resulting allele against its ungapped source sequence. The merge retains all 904 original batch specimens, including empty allele records and specimens omitted from the publication's primary analyses. This is the input for subsequent quality filtering.
 3. Place GSM24116 using the [versioned Nantahala alignments](https://github.com/rpyron/CadesCove/blob/03a48210ffbe5940b499d768fbd294a16606e266/data/nantahala-alignments.tar.gz). Align majority-base profiles of shared AHE alleles with MAFFT, project GSM24116 into those coordinates, and retain insertions where it has observed bases. Compare unambiguous calls of the shared alleles across the two alignments. Every locus exceeds 99.86% agreement. The locus table reports the denominator and agreement for each locus.
 4. Preserve the 233 pre-filter alignments as individual gzip FASTAs. They span 560,939 alignment columns in total. GSM24116 has 502,431 called bases across 223 loci. The SHA-256 column in the locus table covers each **decompressed** output FASTA.
+
+## Cleaning short stretches in individual alleles
+
+Version 1 retains every original sequence record. At L23, L103, and L115, two local alignment checks supported moving gaps. For these three loci, realign the indicated window, extending 30 columns on each side of the flag, across all alleles with MAFFT 7.526. Align each distinct ungapped sequence once, restore its copies, and preserve the flanks and every allele’s ungapped sequence. The windows gain five, one, and two alignment columns, respectively. Annotation coordinates in this repository still refer to the original merge.
+
+Read evidence was available for I30899 (SRR16784122) and I31923 (SRR16762507). Mask a read-contradicted tract with `N` when its correct sequence cannot be assigned to that copy. At L4, L159 and L224, the masked interval runs from the first through the last difference between the assembled copy and the sequence observed between the read anchors. At L220, 57 fragments linked the replacement to copy 1 of I30899. The 18-base replacement changes seven nucleotide calls. Across both specimens, nine masks cover 138 bases. Sequence-only flags retain their bases. The manifest marks 56 unverified tracts with persistent rarity and nearby repeats as `keep_flagged` for possible follow-up.
 
 ## How to interpret the annotations
 
@@ -44,5 +50,7 @@ gzip -dc "$CACHE/reference/axolotl.faa.gz" > "$OUT/axolotl.faa"
 python3 scripts/annotate.py "$OUT/alignments" "$OUT/axolotl.faa" \
   "$OUT/annotation" "$OUT/protein-work"
 ```
+
+To rebuild the cleaned set from the verified original FASTAs, run `python3 scripts/clean.py "$CACHE/alignments" "$OUT/alignments-cleaned-v1"`. The output includes `checksums.tsv` with SHA-256 digests of the decompressed original and cleaned FASTAs.
 
 The merge writes the locus inventory and specimen/allele IDs alongside the alignments. The annotation writes protein, feature and codon tables. Its working directory holds the BLAST hits and Exonerate alignments for inspection.

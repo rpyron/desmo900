@@ -1,13 +1,14 @@
-locus	specimen	allele	origin	flag_start	flag_end	original_signal	post_alignment_status	proposed_action	reason	run	edit_start	edit_end	original_bases	proposed_bases
+locus	specimen	allele	origin	flag_start	flag_end	original_signal	post_alignment_status	action	reason	run	edit_start	edit_end	original_bases	cleaned_bases
 L4	I27086	seq1	screen	514	525	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L4	I30899	seq2	screen	1132	1148	focused	still_focused	review_mask	142 spanning fragments contradict both assembled copies. Exact mask pending review.	SRR16784122	.	.	.	.
+L4	I30899	seq1	partner_read_check	.	.	.	.	mask	142 spanning fragments support TTTGGTAATATCTGGAG between the flanks; mask first through last difference on this copy.	SRR16784122	1132	1148	CTTGGCCCTAGCCGGAT	NNNNNNNNNNNNNNNNN
+L4	I30899	seq2	screen	1132	1148	focused	still_focused	mask	142 spanning fragments support TTTGGTAATATCTGGAG between the flanks; mask first through last difference on this copy.	SRR16784122	1132	1148	ATTCTTGTCATCTGGCC	NNNNNNNNNNNNNNNNN
 L4	I31073	seq1	screen	937	956	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L4	I31086	seq1	screen	566	575	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L4	I31086	seq1	screen	566	575	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L4	I8540	seq1	screen	896	914	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L5	I8525	seq2	screen	1164	1180	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L5	I9350	seq1	screen	1288	1297	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L6	I21998	seq2	screen	4442	4451	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L6	I26948	seq2	screen	4098	4110	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L6	I26948	seq2	screen	4098	4110	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L6	I31151	seq2	screen	3949	3958	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L6	I31152	seq2	screen	3949	3958	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L7	I27176	seq1	screen	1549	1559	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
@@ -21,36 +22,36 @@ L11	I31190	seq2	screen	484	493	focused	still_focused	keep	Flag persists; no read
 L11	I8462	seq2	screen	3981	3991	copy+focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L12	I31201	seq1	screen	2914	2929	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L13	I22370	seq1	screen	743	755	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L13	I26981	seq2	screen	2361	2371	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L13	I26981	seq2	screen	2361	2371	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L13	I26991	seq2	screen	1017	1030	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L13	I26995	seq2	screen	2257	2268	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L13	I27255	seq2	screen	2231	2240	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L17	I22376	seq1	screen	1975	1985	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L17	I8469	seq2	screen	368	378	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L17	I8469	seq2	screen	368	378	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L18	I27012	seq2	screen	3501	3512	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L18	I27105	seq2	screen	3078	3091	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
-L20	I27005	seq1	screen	1253	1264	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
-L21	I26937	seq2	screen	1420	1438	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L18	I27105	seq2	screen	3078	3091	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
+L20	I27005	seq1	screen	1253	1264	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
+L21	I26937	seq2	screen	1420	1438	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L21	I27140	seq1	screen	117	126	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L21	I31021	seq2	screen	1420	1433	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L21	I31086	seq1	screen	699	708	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L21	I31142	seq1	screen	358	367	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L22	I31191	seq1	screen	2624	2633	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L23	I26985	seq2	screen	254	264	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L23	I31057	seq1	screen	1874	1884	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L23	I31057	seq1	screen	1874	1884	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L23	I31103	seq1	screen	1679	1692	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L23	I31137	seq2	screen	1029	1038	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L23	I31191	seq1	screen	1117	1129	focused	no_flag	realign	Two local alignments support a gap shift; differences between copies fall from 8 to 2.	.	.	.	.	.
+L23	I31191	seq1	screen	1117	1129	focused	no_flag	realign	Two local alignments support a gap shift; differences between copies fall from 8 to 2.	.	1087	1159	.	.
 L24	I27252	seq1	screen	1541	1550	copy+focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L24	I8465	seq2	screen	2935	2950	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L25	I27033	seq2	screen	726	738	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L25	I27242	seq2	screen	286	297	copy	broad_only	keep	Only the broader rare-base signal remains after local alignment.	.	.	.	.	.
 L25	I31092	seq1	screen	1447	1461	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L25	I8455	seq1	screen	656	665	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L25	I8455	seq1	screen	656	665	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L27	I22028	seq1	screen	3218	3227	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L27	I26915	seq2	screen	2921	2932	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L27	I26998	seq1	screen	309	318	copy+focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
-L27	I27108	seq2	screen	474	483	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L27	I27108	seq2	screen	474	483	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L27	I27154	seq1	screen	309	318	copy+focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L27	I27211	seq2	screen	3025	3034	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L27	I30938	seq1	screen	2717	2727	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
@@ -127,27 +128,27 @@ L30	I8468	seq1	screen	1649	1660	copy	still_focused	keep	Flag persists; no read e
 L30	I8479	seq1	screen	1649	1661	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L33	I31054	seq2	screen	3342	3358	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L34	I22383	seq2	screen	344	354	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L34	I26950	seq1	screen	1559	1572	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L34	I26950	seq1	screen	1559	1572	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L34	I27040	seq2	screen	1440	1452	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L34	I27057	seq2	screen	2093	2104	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L34	I27100	seq2	screen	344	355	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L34	I31149	seq2	screen	535	553	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L35	I31083	seq2	screen	125	135	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L35	I31083	seq2	screen	125	135	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L36	I26958	seq1	screen	474	483	copy	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L36	I26994	seq1	screen	3194	3212	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L36	I27167	seq2	screen	3161	3174	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L36	I30935	seq1	screen	3234	3248	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L36	I31113	seq1	screen	304	315	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L36	I8457	seq1	screen	3115	3126	focused	broad_only	keep	Only the broader rare-base signal remains after local alignment.	.	.	.	.	.
-L36	I8459	seq2	screen	2570	2581	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L36	I8459	seq2	screen	2570	2581	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L38	I31099	seq1	screen	297	308	copy	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L39	I26966	seq2	screen	98	108	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
-L40	I27053	seq2	screen	1790	1801	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L40	I27053	seq2	screen	1790	1801	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L40	I27177	seq1	screen	2649	2659	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L40	I31137	seq1	screen	3035	3048	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L41	I26963	seq1	screen	3015	3024	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L41	I26963	seq1	screen	3015	3024	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L41	I31051	seq2	screen	196	205	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
-L41	I31094	seq2	screen	2415	2426	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L41	I31094	seq2	screen	2415	2426	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L41	I31108	seq1	screen	278	288	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L41	I31140	seq1	screen	3108	3119	copy+focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L42	I31052	seq1	screen	445	457	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
@@ -175,25 +176,25 @@ L53	I26900	seq1	screen	2830	2839	focused	still_focused	keep	Flag persists; no re
 L53	I31148	seq2	screen	2860	2873	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L54	I27072	seq1	screen	423	432	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L54	I27081	seq1	screen	2360	2369	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L54	I27107	seq1	screen	661	673	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L54	I27107	seq1	screen	661	673	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L54	I31025	seq2	screen	145	155	copy+focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L54	I31152	seq1	screen	366	378	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L54	I31152	seq1	screen	366	378	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L54	I31187	seq2	screen	1964	1977	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L55	I27081	seq1	screen	2126	2135	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L55	I27167	seq2	screen	2506	2515	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L55	I31123	seq1	screen	1887	1898	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L55	I31135	seq1	screen	138	149	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L56	I27245	seq1	screen	1748	1767	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L56	I31077	seq2	screen	239	251	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L56	I31077	seq2	screen	239	251	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L56	I31191	seq2	screen	964	974	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L57	I30976	seq1	screen	1579	1589	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L57	I31103	seq2	screen	1329	1339	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L57	I8508	seq1	screen	604	621	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L59	I26907	seq1	screen	931	942	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L59	I26907	seq1	screen	931	942	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L59	I27090	seq1	screen	1636	1650	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L59	I27101	seq1	screen	615	625	copy+focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L59	I27140	seq2	screen	1809	1820	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
-L59	I31081	seq1	screen	1534	1545	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L59	I31081	seq1	screen	1534	1545	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L59	I31153	seq1	screen	382	393	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L59	I31920	seq1	screen	465	477	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L60	I26892	seq2	screen	2150	2159	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
@@ -216,7 +217,7 @@ L63	I27108	seq2	screen	343	352	focused	broad_only	keep	Only the broader rare-bas
 L63	I31025	seq2	screen	2568	2578	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L64	I26880	seq2	screen	643	654	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L64	I26970	seq1	screen	165	175	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
-L64	I27012	seq2	screen	752	765	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L64	I27012	seq2	screen	752	765	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L64	I31087	seq1	screen	2408	2420	copy+focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L64	I32002	seq2	screen	771	786	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L65	I27086	seq2	screen	298	307	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
@@ -226,7 +227,7 @@ L66	I8468	seq1	screen	332	342	focused	still_focused	keep	Flag persists; no read 
 L68	I27016	seq1	screen	1056	1066	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L68	I27026	seq1	screen	201	214	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L68	I27211	seq1	screen	627	637	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L68	I31021	seq2	screen	715	728	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L68	I31021	seq2	screen	715	728	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L68	I31114	seq1	screen	625	636	focused	broad_only	keep	Only the broader rare-base signal remains after local alignment.	.	.	.	.	.
 L68	I31191	seq2	screen	1056	1066	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L68	I31196	seq1	screen	601	614	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
@@ -238,30 +239,30 @@ L71	I31068	seq1	screen	2480	2496	focused	still_focused	keep	Flag persists; no re
 L71	I31068	seq2	screen	2480	2499	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L72	I27118	seq2	screen	481	494	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L73	I26981	seq2	screen	1843	1852	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L73	I27069	seq2	screen	1843	1854	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
-L74	I27243	seq2	screen	1901	1914	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L73	I27069	seq2	screen	1843	1854	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
+L74	I27243	seq2	screen	1901	1914	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L74	I31135	seq2	screen	2064	2074	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L75	I27017	seq1	screen	180	192	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L75	I27017	seq1	screen	180	192	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L75	I27048	seq2	screen	312	326	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L75	I30998	seq1	screen	688	697	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L75	I31052	seq1	screen	350	364	focused	broad_only	keep	Only the broader rare-base signal remains after local alignment.	.	.	.	.	.
 L76	I26925	seq2	screen	462	471	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L76	I30950	seq2	screen	2221	2231	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L77	I26977	seq1	screen	2486	2500	focused	broad_only	keep	Only the broader rare-base signal remains after local alignment.	.	.	.	.	.
-L78	I27153	seq1	screen	2390	2402	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L78	I27153	seq1	screen	2390	2402	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L79	I26903	seq2	screen	615	624	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L79	I31043	seq1	screen	615	624	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L79	I31084	seq1	screen	611	624	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L79	I8473	seq2	screen	586	596	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L79	I8539	seq2	screen	451	470	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L80	I26872	seq2	screen	944	955	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L80	I26872	seq2	screen	944	955	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L82	I31085	seq2	screen	2248	2258	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L83	I22390	seq2	screen	2067	2077	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
-L83	I27046	seq1	screen	2242	2251	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L83	I22390	seq2	screen	2067	2077	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
+L83	I27046	seq1	screen	2242	2251	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L83	I27048	seq1	screen	2373	2385	focused	broad_only	keep	Only the broader rare-base signal remains after local alignment.	.	.	.	.	.
 L83	I8499	seq1	screen	2259	2268	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L84	I30995	seq2	screen	558	570	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
-L84	I31097	seq2	screen	2209	2220	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L84	I31097	seq2	screen	2209	2220	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L85	I26919	seq1	screen	1291	1302	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L85	I30899	seq1	screen	281	295	focused	still_focused	mask	52 fragments contradict both copies; only one links the observed sequence to a copy.	SRR16784122	281	295	CGTCTCGCGGCAGAG	NNNNNNNNNNNNNNN
 L85	I30899	seq2	partner_read_check	.	.	.	.	mask	52 fragments contradict both copies; only one links the observed sequence to a copy.	SRR16784122	281	295	GGTGCGGAGTCCATA	NNNNNNNNNNNNNNN
@@ -269,15 +270,15 @@ L85	I30918	seq2	screen	2026	2044	focused	still_focused	keep	Flag persists; no re
 L85	I31152	seq1	screen	1601	1614	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L85	I8464	seq1	screen	635	645	focused	broad_only	keep	Only the broader rare-base signal remains after local alignment.	.	.	.	.	.
 L86	I22032	seq2	screen	1845	1854	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L86	I26997	seq1	screen	2255	2269	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L86	I26997	seq1	screen	2255	2269	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L86	I31117	seq2	screen	204	214	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L87	I31183	seq1	screen	240	254	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L88	I26942	seq2	screen	287	297	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L88	I30973	seq1	screen	381	390	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L89	I27076	seq1	screen	2172	2181	copy	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L89	I31124	seq1	screen	2172	2181	copy	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
-L90	I26983	seq1	screen	1151	1161	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
-L90	I8467	seq1	screen	1856	1866	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L90	I26983	seq1	screen	1151	1161	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
+L90	I8467	seq1	screen	1856	1866	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L91	I31086	seq1	screen	231	241	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L91	I31126	seq2	screen	400	417	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L94	I31099	seq2	screen	612	621	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
@@ -286,14 +287,14 @@ L95	I27054	seq2	screen	1450	1459	copy	still_focused	keep	Flag persists; no read 
 L95	I31918	seq2	screen	1456	1466	copy	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L96	I27235	seq1	screen	172	181	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L96	I31149	seq1	screen	391	401	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
-L97	I26977	seq1	screen	996	1007	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L97	I26977	seq1	screen	996	1007	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L97	I31109	seq2	screen	1085	1096	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L99	I31057	seq2	screen	362	372	focused	broad_only	keep	Only the broader rare-base signal remains after local alignment.	.	.	.	.	.
 L99	I31106	seq1	screen	2053	2063	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L101	I27000	seq2	screen	2142	2160	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L101	I31063	seq1	screen	2247	2259	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L101	I31080	seq2	screen	272	287	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
-L103	I27249	seq1	screen	2199	2208	focused	no_flag	realign	Two local alignments support a gap shift; differences between copies fall from 7 to 0.	.	.	.	.	.
+L101	I31080	seq2	screen	272	287	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
+L103	I27249	seq1	screen	2199	2208	focused	no_flag	realign	Two local alignments support a gap shift; differences between copies fall from 7 to 0.	.	2169	2238	.	.
 L104	I27013	seq1	screen	542	551	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L104	I27140	seq2	screen	2042	2052	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L104	I27211	seq2	screen	292	305	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
@@ -305,9 +306,9 @@ L106	I27203	seq2	screen	301	314	focused	still_focused	keep	Flag persists; no rea
 L107	I26899	seq2	screen	2048	2060	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L108	I27252	seq1	screen	183	200	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L108	I31062	seq1	screen	1238	1252	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L111	I27172	seq2	screen	1787	1798	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L111	I27172	seq2	screen	1787	1798	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L112	I30897	seq1	screen	2151	2160	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L115	I31154	seq1	screen	467	476	focused	no_flag	realign	Two local alignments support a gap shift; differences between copies fall from 8 to 1.	.	.	.	.	.
+L115	I31154	seq1	screen	467	476	focused	no_flag	realign	Two local alignments support a gap shift; differences between copies fall from 8 to 1.	.	437	506	.	.
 L116	I30955	seq1	screen	554	568	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L116	I31928	seq1	screen	518	535	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L118	I26977	seq1	screen	69	85	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
@@ -315,9 +316,9 @@ L118	I31032	seq1	screen	121	135	focused	still_focused	keep	Flag persists; no rea
 L121	I31060	seq2	screen	759	772	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L121	I8548	seq2	screen	759	771	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L122	I27125	seq2	screen	349	364	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L122	I27172	seq2	screen	417	427	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L122	I27172	seq2	screen	417	427	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L123	I27107	seq2	screen	375	388	focused	broad_only	keep	Only the broader rare-base signal remains after local alignment.	.	.	.	.	.
-L123	I27237	seq1	screen	263	273	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L123	I27237	seq1	screen	263	273	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L124	I31086	seq1	screen	2016	2028	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L124	I8461	seq2	screen	247	262	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L126	I27132	seq1	screen	1843	1852	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
@@ -332,7 +333,7 @@ L128	I27226	seq1	screen	1939	1952	copy	still_focused	keep	Flag persists; no read
 L128	I8475	seq2	screen	709	721	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L129	I8537	seq1	screen	220	230	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L130	I27135	seq2	screen	1577	1591	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L130	I8543	seq1	screen	1644	1658	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L130	I8543	seq1	screen	1644	1658	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L132	I31105	seq1	screen	505	517	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L133	I31148	seq2	screen	146	159	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L137	I31200	seq1	screen	284	293	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
@@ -342,39 +343,39 @@ L138	I27081	seq2	screen	630	639	copy	still_focused	keep	Flag persists; no read e
 L138	I31025	seq2	screen	558	567	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L138	I31142	seq2	screen	532	541	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L138	I31155	seq2	screen	707	716	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L139	I27131	seq1	screen	1224	1235	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L139	I27131	seq1	screen	1224	1235	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L140	I22370	seq2	screen	532	543	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L140	I32003	seq1	screen	340	350	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L140	I8461	seq1	screen	318	328	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
-L141	I31041	seq2	screen	237	247	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L140	I8461	seq1	screen	318	328	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
+L141	I31041	seq2	screen	237	247	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L141	I31059	seq2	screen	1881	1891	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L143	I26928	seq1	screen	1939	1952	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L143	I27006	seq2	screen	410	419	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
-L143	I31086	seq1	screen	1869	1882	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L143	I31086	seq1	screen	1869	1882	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L145	I30924	seq2	screen	1206	1223	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L145	I31080	seq2	screen	1274	1290	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L145	I8499	seq2	screen	1165	1179	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L147	I8477	seq2	screen	849	858	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L149	I31066	seq1	screen	1607	1617	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L150	I27155	seq1	screen	442	451	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L150	I27155	seq1	screen	442	451	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L152	I26914	seq2	screen	1463	1476	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L152	I27196	seq1	screen	146	155	copy	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L154	I22383	seq1	screen	227	236	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L154	I27087	seq2	screen	829	838	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L155	I27143	seq2	screen	1712	1725	copy+focused	broad_only	keep	Only the broader rare-base signal remains after local alignment.	.	.	.	.	.
 L155	I31191	seq1	screen	1795	1805	focused	broad_only	keep	Only the broader rare-base signal remains after local alignment.	.	.	.	.	.
-L156	I31117	seq1	screen	435	447	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L156	I31117	seq1	screen	435	447	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L157	I31540	seq2	screen	505	518	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L158	I26871	seq1	screen	1428	1440	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
-L159	I30899	seq1	screen	194	204	focused	still_focused	review_mask	32 spanning fragments contradict both assembled copies. Exact mask pending review.	SRR16784122	.	.	.	.
-L159	I30899	seq2	screen	190	204	focused	still_focused	review_mask	32 spanning fragments contradict both assembled copies. Exact mask pending review.	SRR16784122	.	.	.	.
+L159	I30899	seq1	screen	194	204	focused	still_focused	mask	32 spanning fragments support CCTTCCAAATGCGAC between the flanks; mask first through last difference on this copy.	SRR16784122	194	204	GCCTGGGAGTA	NNNNNNNNNNN
+L159	I30899	seq2	screen	190	204	focused	still_focused	mask	32 spanning fragments support CCTTCCAAATGCGAC between the flanks; mask first through last difference on this copy.	SRR16784122	190	204	TGTTAGAGGACCGGG	NNNNNNNNNNNNNNN
 L159	I30973	seq2	screen	1684	1695	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L165	I31059	seq1	screen	1410	1422	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L165	I31122	seq2	screen	589	606	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L165	I31172	seq1	screen	1555	1566	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
-L166	I27030	seq1	screen	1144	1155	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L165	I31172	seq1	screen	1555	1566	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
+L166	I27030	seq1	screen	1144	1155	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L166	I27196	seq1	screen	1512	1522	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L166	I27218	seq1	screen	1511	1521	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L166	I27218	seq1	screen	1511	1521	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L167	I22029	seq1	screen	1161	1176	focused	broad_only	keep	Only the broader rare-base signal remains after local alignment.	.	.	.	.	.
 L167	I22029	seq2	screen	1161	1177	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L168	I31980	seq1	screen	259	275	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
@@ -389,11 +390,11 @@ L175	I26999	seq2	screen	1559	1576	focused	still_focused	keep	Flag persists; no r
 L177	I30899	seq1	screen	1672	1686	focused	no_flag	keep	Flag clears on realignment. Spanning fragments also show two length variants.	SRR16784122	.	.	.	.
 L178	I30969	seq1	screen	431	450	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L181	I27108	seq1	screen	479	488	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L181	I31081	seq1	screen	312	321	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L181	I31081	seq1	screen	312	321	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L181	I31081	seq1	screen	426	435	copy	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L182	I27167	seq1	screen	1408	1421	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L182	I27197	seq2	screen	1408	1421	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L182	I31100	seq2	screen	906	917	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L182	I31100	seq2	screen	906	917	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L182	I31179	seq1	screen	1408	1421	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L183	I27045	seq1	screen	580	594	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L183	I27170	seq2	screen	787	801	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
@@ -404,18 +405,18 @@ L185	I9346	seq1	screen	1147	1163	focused	still_focused	keep	Flag persists; no re
 L186	I26911	seq1	screen	387	396	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L189	I26885	seq2	screen	1072	1084	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L189	I26903	seq1	screen	1335	1347	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L190	I26915	seq1	screen	1229	1241	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L190	I26915	seq1	screen	1229	1241	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L190	I26985	seq2	screen	127	137	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L190	I27100	seq1	screen	127	142	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L190	I27197	seq2	screen	106	119	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L190	I31964	seq2	screen	68	87	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L191	I31170	seq1	screen	1421	1433	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L193	I27115	seq1	screen	377	386	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L193	I27115	seq1	screen	377	386	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L193	I30939	seq1	screen	449	459	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L194	I8455	seq2	screen	1140	1151	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L194	I8455	seq2	screen	1140	1151	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L196	I27071	seq2	screen	1150	1160	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L200	I8468	seq2	screen	703	714	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L201	I27120	seq2	screen	1403	1414	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L201	I27120	seq2	screen	1403	1414	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L201	I27183	seq2	screen	1146	1156	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L201	I31078	seq2	screen	1045	1056	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L201	I31104	seq1	screen	1045	1056	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
@@ -453,7 +454,7 @@ L208	I31176	seq1	screen	262	273	copy	no_flag	keep	Flag falls below both screen t
 L209	I22377	seq1	screen	505	523	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L210	I26995	seq2	screen	1128	1139	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L210	I31126	seq2	screen	1025	1043	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
-L211	I30928	seq1	screen	1107	1116	copy+focused	still_focused	review_mask	Unique tract repeats nearby; rare-base and repeat signals persist. Masking decision open.	.	.	.	.	.
+L211	I30928	seq1	screen	1107	1116	copy+focused	still_focused	keep_flagged	Rare-base cluster and local repeat persist after realignment; no read check for this tract.	.	.	.	.	.
 L213	I8492	seq1	screen	504	513	copy+focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
 L214	I30991	seq2	screen	587	606	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L216	I30958	seq1	screen	595	610	focused	broad_only	keep	Only the broader rare-base signal remains after local alignment.	.	.	.	.	.
@@ -468,5 +469,5 @@ L220	I9346	seq2	screen	396	406	focused	still_focused	keep	Flag persists; no read
 L223	I31038	seq2	screen	1210	1226	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L223	I8508	seq1	screen	449	463	focused	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
 L224	I27211	seq2	screen	816	825	focused	no_flag	keep	Flag falls below both screen thresholds after local alignment.	.	.	.	.	.
-L224	I30899	seq2	screen	955	965	focused	still_focused	review_mask	83 spanning fragments contradict copy 2 while supporting copy 1. Exact mask pending review.	SRR16784122	.	.	.	.
+L224	I30899	seq2	screen	955	965	focused	still_focused	mask	83 spanning fragments support TAAGCTTGCAACGTTTGTGTT between the flanks; mask first through last difference on this copy.	SRR16784122	952	970	AAAAAAAAAAACGCTTGTA	NNNNNNNNNNNNNNNNNNN
 L225	I27130	seq1	screen	472	481	copy	still_focused	keep	Flag persists; no read evidence establishes an error.	.	.	.	.	.
