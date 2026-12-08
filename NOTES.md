@@ -54,11 +54,10 @@ The pilot numbers below came from the old single script (`polish.py`, commit `13
 - Is much of the perceived ~5% error alignment placement rather than base error?
 
 **Next.**
-1. Validate without new downloads, using the pilot work directory `~/Desktop/desmo900-polish-pilot/`:
+1. Validate. The pilot work directory was deleted on 2026-12-08, so first rebuild it in scratch: run `build_refs.py`, then phase 1 for the 14 pilot specimens (about 30 minutes to download and map). Then:
    - rerun the 14 pilot specimens through `phase1.py` and `phase2.py`, and explain any difference from the pilot's 439 edits
    - plant known errors in haplotypes and check that they are recovered
    - downsample reads to check behaviour at low depth
 2. Full phase 1 on all 893 read-backed specimens (about 2 minutes each, about 0.4 TB of SRA data streamed with `DELETE_READS=1`).
 3. Phase 2 across all specimens: set the paralog cutoff from the locus table, then realign touched loci (version-2 alignments and checksums) and compare gene trees.
 4. Paralog and annotation work built on `locus_table.tsv`.
-5. Delete the pilot reads in `~/Desktop/desmo900-polish-pilot/reads/` (about 34 GB) once validation no longer needs them.
