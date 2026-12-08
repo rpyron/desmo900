@@ -2,7 +2,15 @@
 
 **Baseline.** The frozen merge is 233 loci and 896 specimens (1,792 allele records per locus). Dropbox holds the original batches in `source/` and the merged FASTAs in `alignments/`. Git tracks the merge code, checksums, verified read manifest and GSM24116 BAM/CSI. See [README.md](README.md) for setup and verification. Keep stable IDs and the original checksums. L151 uses the unique exact 127-base source overlap.
 
-**Plan: polish, not rebuild (decided 2026-12-08).** The originals are trusted (~95%+ by the owner's estimate) and errors are rare and clustered. Comparing against a full read rebuild flagged nearly everything because it also counted convention differences (IUPAC versus phased alleles, N at low depth, ends, reference choice). Instead, each original haplotype is tested against its own reads and changed only where the fragments spanning a window clearly support a specific alternative. Code and usage are in [scripts/polish/](scripts/polish/README.md). All thresholds are in `engine.py` `DEFAULT`.
+**Plan: polish, not rebuild (decided 2026-12-08).** The originals are trusted (~95%+ by the owner's estimate) and errors are rare and clustered. Comparing against a full read rebuild flagged nearly everything because it also counted convention differences (IUPAC versus phased alleles, N at low depth, ends, reference choice). Instead, each original haplotype is tested against its own reads and changed only where the fragments spanning a window clearly support a specific alternative. Code and usage are in [scripts/polish/](scripts/polish/README.md). All thresholds are in `scripts/polish/config.json`.
+
+**Pipeline state (2026-12-08).** After the pilot, the code was restructured into two phases but has **not been run yet**. Phase 1 (`phase1.py`) runs per specimen: it screens, decides, checks phase and conflicting links, and writes `proposals/<spec>.json`, after which the reads can be deleted. Phase 2 (`phase2.py`) runs across all specimens: the paralog score, the gates, the edited haplotypes, and `locus_table.tsv` for annotation. `realign.py` and `compare_trees.py` follow. New in the code and untested:
+- a screen for insertions relative to the allele
+- adaptive, homopolymer-aware window padding (3–12 columns) with a 120-column cap
+- merging of windows whose padded ranges overlap, which replaces dropping overlaps
+- one `config.json` whose hash forces phase 1 to rerun when thresholds change
+
+The pilot numbers below came from the old single script (`polish.py`, commit `13250ac`).
 
 **Rule set as run in the 14-specimen pilot.**
 - Mapping: each specimen's reads go separately to its own ungapped seq1 and seq2 (minimap2 `-x sr`), with duplicates removed and MAPQ and base quality ≥20.
@@ -41,13 +49,16 @@
 
 **Open questions.**
 - Paralog gate: the score cutoff, whether blocking at both levels is right, and whether to exclude flagged loci, decided after scoring all specimens.
-- Window geometry: replace fixed padding and merge distance with an adaptive rule, such as the largest padding that keeps enough spanning fragments, with capped window length.
+- Window geometry: adaptive padding is now in code. Check that it reproduces the pilot edits and doesn't shrink spanning counts too much.
 - Full realignment cost: `mafft --add` took about a minute per locus against 1,792 records. Plan a full or batched realignment for each touched locus.
 - Is much of the perceived ~5% error alignment placement rather than base error?
 
-**Next (full analysis, later).**
-1. Make the window rule adaptive.
-2. Run all 893 read-backed specimens (about 2 minutes each to download, map and compute evidence; about 0.4 TB of SRA data in all, so stream and delete reads).
-3. Score paralog loci across all specimens and set the cutoff.
-4. Realign touched loci, write the version-2 alignments and checksums, and compare gene trees.
-5. Delete the pilot reads in `~/Desktop/desmo900-polish-pilot/reads/` (about 34 GB) once the owner no longer needs them.
+**Next.**
+1. Validate without new downloads, using the pilot work directory `~/Desktop/desmo900-polish-pilot/`:
+   - rerun the 14 pilot specimens through `phase1.py` and `phase2.py`, and explain any difference from the pilot's 439 edits
+   - plant known errors in haplotypes and check that they are recovered
+   - downsample reads to check behaviour at low depth
+2. Full phase 1 on all 893 read-backed specimens (about 2 minutes each, about 0.4 TB of SRA data streamed with `DELETE_READS=1`).
+3. Phase 2 across all specimens: set the paralog cutoff from the locus table, then realign touched loci (version-2 alignments and checksums) and compare gene trees.
+4. Paralog and annotation work built on `locus_table.tsv`.
+5. Delete the pilot reads in `~/Desktop/desmo900-polish-pilot/reads/` (about 34 GB) once validation no longer needs them.

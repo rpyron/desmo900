@@ -1,43 +1,38 @@
-"""Write version-2 alignments for touched loci and compare gene trees.
+"""Compare gene trees before and after polishing.
 
-Realignment (pilot shortcut): a locus whose edits are all same-length gets
-the edited bases written into its existing columns. A locus with any length
-change has its edited records removed and re-added with `mafft --add`
-(profile realignment; production plans a full realignment). Every v2 record
-is checked: degapped, it equals the edited (or untouched) haplotype.
+For each locus given: FastTree -nt -gtr on the original alignment, on the
+original with rows shuffled (control for FastTree's input-order noise) and on
+the version-2 alignment from realign.py. Reports normalised Robinson-Foulds
+distances and, for each specimen edited at the locus, the seq1-seq2 patristic
+distance and whether the two alleles are sisters. Writes polish/trees/ and
+polish/trees.json.
 
-Trees: FastTree -nt -gtr on the original, on the original with rows shuffled
-(control for FastTree's own input-order noise), and on v2, for the TOP loci
-with most edits. Reports normalised Robinson-Foulds distances and, for each
-edited specimen, the seq1-seq2 patristic distance and whether they are
-sisters, before and after.
-
-Usage: python realign_trees.py <pilot_dir> <alignments_dir> <top_n> [--top-only]
-With --top-only, loci needing mafft are realigned only if they are among the
-top_n tree loci (same-length loci are always written).
+Usage: python compare_trees.py <work_dir> <alignments_dir> <locus> [<locus> ...]
 """
 import gzip
 import json
 import random
 import subprocess
 import sys
-from collections import Counter, defaultdict
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-P, A, TOP = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])
-TOP_ONLY = "--top-only" in sys.argv
-OUT = P / "polish"
-V2 = OUT / "aln_v2"
+W, A = Path(sys.argv[1]), Path(sys.argv[2])
+top = sys.argv[3:]
+OUT = W / "polish"
 TR = OUT / "trees"
-V2.mkdir(exist_ok=True)
-TR.mkdir(exist_ok=True)
-edits = json.load(open(OUT / "edits.json"))
+TR.mkdir(parents=True, exist_ok=True)
+edits = []
+with open(OUT / "edits.tsv") as fh:
+    cols = next(fh).rstrip("\n").split("\t")
+    for line in fh:
+        edits.append(dict(zip(cols, line.rstrip("\n").split("\t"))))
 
 
-def read_fa(path, gz=False):
+def read_fa(path):
     d, n = {}, None
-    with (gzip.open(path, "rt") if gz else open(path)) as fh:
+    with (gzip.open(path, "rt") if str(path).endswith(".gz") else open(path)) as fh:
         for line in fh:
             line = line.strip()
             if line.startswith(">"):
@@ -54,74 +49,6 @@ def write_fa(d, path):
             o.write(f">{k}\n{v}\n")
 
 
-# edited ungapped haplotypes
-new = {}
-for f in OUT.glob("*.seq?.fa"):
-    spec, a = f.name.split(".")[0], f.name.split(".")[1][-1]
-    for locus, s in read_fa(f).items():
-        new[locus, f"{spec}_seq{a}"] = s
-
-by_locus = defaultdict(list)
-for e in edits:
-    by_locus[e["locus"]].append(e)
-
-
-def realign(locus):
-    orig = read_fa(A / f"{locus}.fasta.gz", gz=True)
-    recs = {n: s for (l, n), s in new.items() if l == locus}
-    lenchg = any(e["type"] == "indel" for e in by_locus[locus])
-    if not lenchg:
-        out = dict(orig)
-        for n, s in recs.items():
-            row, it = list(orig[n]), iter(s)
-            for i, c in enumerate(row):
-                if c not in "-?":
-                    row[i] = next(it)
-            out[n] = "".join(row)
-        method = "columns"
-    else:
-        base = {k: v for k, v in orig.items() if k not in recs}
-        bp, ap = TR / f"{locus}.base.fa", TR / f"{locus}.add.fa"
-        write_fa(base, bp)
-        write_fa(recs, ap)
-        res = subprocess.run(["mafft", "--add", str(ap), "--thread", "2", "--quiet", str(bp)],
-                             capture_output=True, text=True, check=True)
-        got = {}
-        n = None
-        for line in res.stdout.splitlines():
-            if line.startswith(">"):
-                n = line[1:].strip()
-                got[n] = []
-            else:
-                got[n].append(line.strip().upper())
-        got = {k: "".join(v) for k, v in got.items()}
-        out = {k: got[k] for k in orig}  # original order
-        method = "mafft_add"
-    # check every record
-    ok = True
-    for k, v in out.items():
-        want = recs.get(k, orig[k].replace("-", "").replace("?", "").upper())
-        if v.replace("-", "").replace("?", "").upper() != want.upper():
-            ok = False
-    write_fa(out, V2 / f"{locus}.fasta")
-    return locus, method, ok, len(next(iter(orig.values()))), len(next(iter(out.values())))
-
-
-top = [l for l, _ in Counter(e["locus"] for e in edits).most_common(TOP)]
-todo = sorted(by_locus, key=lambda l: int(l[1:]))
-if TOP_ONLY:
-    todo = [l for l in todo if l in top or not any(e["type"] == "indel" for e in by_locus[l])]
-    print(f"--top-only: {len(by_locus) - len(todo)} loci with length changes left for the full run")
-with ThreadPoolExecutor(8) as ex:
-    rows = list(ex.map(realign, todo))
-bad = [r for r in rows if not r[2]]
-print(f"v2 alignments: {len(rows)} loci ({Counter(r[1] for r in rows)}); failed checks: {len(bad)} {bad[:5]}")
-print(f"columns added by realignment: {sum(r[4] - r[3] for r in rows)} across {sum(1 for r in rows if r[4] != r[3])} loci")
-json.dump(rows, open(OUT / "realign.json", "w"))
-
-# --- trees
-
-
 def fasttree(src, dst):
     with open(dst, "w") as o:
         subprocess.run(["FastTree", "-nt", "-gtr", "-quiet", "-nopr", src], stdout=o,
@@ -130,13 +57,13 @@ def fasttree(src, dst):
 
 jobs = []
 for l in top:
-    orig = read_fa(A / f"{l}.fasta.gz", gz=True)
+    orig = read_fa(A / f"{l}.fasta.gz")
     keep = [k for k, v in orig.items() if v.strip("-N?")]
     write_fa({k: orig[k] for k in keep}, TR / f"{l}.orig.fa")
     sh = keep[:]
     random.Random(1).shuffle(sh)
     write_fa({k: orig[k] for k in sh}, TR / f"{l}.shuf.fa")
-    v2 = read_fa(V2 / f"{l}.fasta")
+    v2 = read_fa(OUT / "aln_v2" / f"{l}.fasta.gz")
     write_fa({k: v2[k] for k in keep}, TR / f"{l}.v2.fa")
     for t in ("orig", "shuf", "v2"):
         jobs.append((str(TR / f"{l}.{t}.fa"), str(TR / f"{l}.{t}.tre")))

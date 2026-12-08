@@ -1,0 +1,40 @@
+{
+  "_comment": "All polish thresholds used by engine.py, phase1.py and phase2.py. Changing any value changes the config hash, so phase 1 reruns every specimen. Mapping filters (MAPQ and base quality 20) are fixed in map.sh and evidence.py. Basis for each value: NOTES.md.",
+  "screen": {
+    "own_base_below": 0.3,
+    "min_depth": 6,
+    "missed_het_depth": 10,
+    "insertion_frac": 0.2,
+    "merge_bp": 10
+  },
+  "window": {
+    "pad_min": 3,
+    "pad_max": 12,
+    "max_columns": 120,
+    "base_quality": 20,
+    "low_quality_bases_allowed": 0,
+    "cluster_noise": true
+  },
+  "decide": {
+    "min_spanning": 6,
+    "top_two_share": 0.8,
+    "noise": 0.1,
+    "het_floor": 0.2,
+    "hom_test_minor": 0.3,
+    "alpha": 0.01
+  },
+  "add_het": {
+    "min_second": 0.25,
+    "min_link_fragments": 3,
+    "link_agreement": 0.8
+  },
+  "paralog": {
+    "odd_het_minor_below": 0.3,
+    "odd_hom_other_at_least": 0.2,
+    "odd_hom_depth": 20,
+    "locus_score_cut": 2.0,
+    "conflict_minor_share": 0.2,
+    "conflict_min_fragments": 3,
+    "link_max_bp": 300
+  }
+}
